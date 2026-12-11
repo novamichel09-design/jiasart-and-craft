@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#fffcf9">
 <link rel="icon" href="data:,">
 <title>Jiasart and Craft — Nikkah Booklets, Dupattas, Pens &amp; Custom Wedding Keepsakes</title>
 <meta name="description" content="Handmade personalised Nikkah booklets from Rs 2,500, Ayat-ul-Kursi &amp; Baat Pakki dupattas, Nikkah pens, doodh pilai sets, flower &amp; gajra preservation and har kisam ki custom craft by Jiasart and Craft. Order on WhatsApp +92 342 0874007 or Instagram @jiasart.craft.">
@@ -10,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--white:#fff;--ivory:#fffcf9;--blush:#fbe3e0;--blush2:#f6c9c6;--pink:#f2a9ad;--rose:#c07a68;--rose-deep:#9d5a49;--tan:#d9a08c;--sand:#e8ddd2;--gold:#b08a45;--ink:#241d1b;--muted:#7d6a63;--line:#f0ddd6;--shadow:0 24px 55px rgba(157,90,73,.16);--shadow-sm:0 10px 28px rgba(157,90,73,.12)}
+:root{color-scheme:light only;--white:#fff;--ivory:#fffcf9;--blush:#fbe3e0;--blush2:#f6c9c6;--pink:#f2a9ad;--rose:#c07a68;--rose-deep:#9d5a49;--tan:#d9a08c;--sand:#e8ddd2;--gold:#b08a45;--ink:#241d1b;--muted:#7d6a63;--line:#f0ddd6;--shadow:0 24px 55px rgba(157,90,73,.16);--shadow-sm:0 10px 28px rgba(157,90,73,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Jost",system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -392,6 +395,95 @@ body{padding-bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom
 *{animation:none!important;transition:none!important}
 html{scroll-behavior:auto}
 .rv{opacity:1;transform:none}
+}
+
+/* ===== theme lock + every-mobile responsive hardening =====
+   color-scheme:light only (meta + :root) + theme-color tell dark-mode
+   phones (Android Chrome force-dark, Samsung Internet, MIUI) to keep the
+   brand theme exactly as designed instead of inverting it into a mess. */
+html{background:var(--ivory);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{-webkit-tap-highlight-color:transparent}
+img,svg,video{max-width:100%}
+a,button,input,select,summary{touch-action:manipulation}
+input,select,textarea{font-size:1rem}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.card h3,.card .note,.handle b,.handle span,.short-item b{overflow-wrap:break-word}
+.grid>*,.best-grid>*,.cats>*,.gallery>*,.steps>*,.trust-in>*,.hero-grid>*,.about-grid>*,.custom-grid>*,.foot-grid>*{min-width:0}
+header{padding-top:env(safe-area-inset-top,0px)}
+.sheet{padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* tablets & large phones landscape: stack hero before it gets cramped */
+@media(max-width:920px){
+.hero-grid{grid-template-columns:1fr;gap:48px}
+.hero-copy{max-width:640px}
+.collage{max-width:560px;width:100%;margin-inline:auto}
+.about-grid,.custom-grid{gap:40px}
+.trust-in{grid-template-columns:repeat(2,1fr)}
+}
+/* phones */
+@media(max-width:760px){
+.wrap{width:calc(100% - 32px)}
+nav.main{left:-16px;right:-16px}
+.hero-waves{height:150px}
+.collage{max-width:480px}
+.search{flex:1 1 100%}
+.sort{flex:1 1 100%;width:100%}
+.pill{min-height:40px;padding:8px 15px;font-size:.94rem}
+.qv-img{max-height:54dvh}
+.qv-img img{height:100%}
+.sheet{padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cta{padding:46px 20px;border-radius:28px}
+summary{font-size:1.2rem}
+.stats{gap:22px}
+.toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* small phones */
+@media(max-width:400px){
+section{padding:48px 0}
+.header-in{gap:10px}
+.brand img{width:44px;height:44px}
+.brand b{font-size:1.38rem}
+.brand small{letter-spacing:.28em}
+.icon-btn{width:42px;height:42px}
+.hero{padding:30px 0 104px}
+.hero h1{font-size:2.35rem}
+.hero .script{font-size:2.1rem}
+.hero p.lead{font-size:1.02rem}
+.hero-cta .btn,.cta-btns .btn{flex:1 1 100%}
+.sec-head h2,.custom-copy h2,.about h2{font-size:1.95rem}
+.sec-head .script{font-size:1.8rem}
+.grid,.best-grid,.cats{gap:10px}
+.cat b{font-size:1.15rem}
+.cat span{font-size:.8rem}
+.cat figcaption{padding:34px 13px 13px}
+.card-body{padding:11px 12px 13px}
+.card h3{font-size:1.05rem}
+.card .note{font-size:.84rem}
+.price{font-size:1.08rem}
+.card-actions .btn{min-height:44px;font-size:.9rem}
+.trust-in{gap:10px}
+.trust div{padding:18px 10px}
+.trust b{font-size:1.1rem}
+.gallery{gap:10px}
+.gallery figcaption{font-size:1rem;padding:26px 12px 10px}
+.hero-badge{padding:8px 12px}
+.hero-badge .script{font-size:1.4rem}
+.hero-badge b{font-size:.9rem}
+.price-chip{font-size:.87rem;gap:7px;padding:7px 13px 7px 8px;max-width:100%}
+.price-chip b,.price-chip s{white-space:nowrap}
+.qv h3{font-size:1.7rem}
+.sticky-bar{gap:8px;padding-inline:10px}
+.sticky-bar .btn{font-size:.9rem;white-space:nowrap}
+}
+/* very small phones: give the sticky buttons room */
+@media(max-width:380px){
+.sticky-bar .from{display:none}
+}
+/* landscape phones: shorter hero, taller sheets */
+@media(max-height:480px) and (orientation:landscape){
+.hero{padding:28px 0 90px}
+section{padding:44px 0}
+.sheet{max-height:96dvh}
 }
 </style>
 </head>
